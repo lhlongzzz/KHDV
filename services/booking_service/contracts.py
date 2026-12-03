@@ -6,11 +6,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-<<<<<<< HEAD
-from typing import Dict, Optional
-=======
 from typing import Dict, List, Optional, Tuple
->>>>>>> 9b53d12 (Update database and login/signin)
 
 
 class BookingState(str, Enum):
