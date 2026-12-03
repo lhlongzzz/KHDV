@@ -11,7 +11,10 @@ from __future__ import annotations
 
 import time
 import uuid
+<<<<<<< HEAD
 from math import asin, cos, radians, sin, sqrt
+=======
+>>>>>>> 9b53d12 (Update database and login/signin)
 from typing import TYPE_CHECKING, Dict, List, Optional, Set, Tuple
 
 from services.base import EventType, ServiceResult, event_bus
@@ -30,8 +33,11 @@ if TYPE_CHECKING:
 
 
 class BookingService:
+<<<<<<< HEAD
     DRIVER_SPEED_METERS_PER_SECOND = 10.0
 
+=======
+>>>>>>> 9b53d12 (Update database and login/signin)
     def __init__(self, map_service: MapService):
         self.map_service = map_service
         self.customers: Dict[str, CustomerProfileDTO] = {}
@@ -73,11 +79,19 @@ class BookingService:
     # =========================================================================
     # Quản lý Khách hàng & Tài xế
     # =========================================================================
+<<<<<<< HEAD
     def register_customer(self, name: str, phone: str, email: Optional[str] = None) -> ServiceResult[CustomerProfileDTO]:
         """Lưu thông tin cá nhân khách hàng."""
         if not name or not phone:
             return ServiceResult.fail("Họ tên và Số điện thoại khách hàng không được để trống")
         cid = f"CUST_{uuid.uuid4().hex[:6].upper()}"
+=======
+    def register_customer(self, name: str, phone: str, email: Optional[str] = None, customer_id: Optional[str] = None) -> ServiceResult[CustomerProfileDTO]:
+        """Lưu thông tin cá nhân khách hàng."""
+        if not name or not phone:
+            return ServiceResult.fail("Họ tên và Số điện thoại khách hàng không được để trống")
+        cid = customer_id or f"CUST_{uuid.uuid4().hex[:6].upper()}"
+>>>>>>> 9b53d12 (Update database and login/signin)
         cust = CustomerProfileDTO(
             customer_id=cid,
             name=name.strip(),
@@ -96,12 +110,20 @@ class BookingService:
         vehicle_plate: str = "29A-888.88",
         vehicle_model: str = "Toyota Vios",
         start_node: Optional[int] = None,
+<<<<<<< HEAD
+=======
+        driver_id: Optional[str] = None,
+>>>>>>> 9b53d12 (Update database and login/signin)
     ) -> ServiceResult[DriverProfileDTO]:
         """Tài xế nhập thông tin cá nhân và phương tiện để vào ca làm việc."""
         if not name or not phone:
             return ServiceResult.fail("Họ tên và Số điện thoại tài xế không được để trống")
         
+<<<<<<< HEAD
         did = f"DRV_{uuid.uuid4().hex[:6].upper()}"
+=======
+        did = driver_id or f"DRV_{uuid.uuid4().hex[:6].upper()}"
+>>>>>>> 9b53d12 (Update database and login/signin)
         node = start_node if start_node else self.map_service.get_random_node()
         lat, lon = self.map_service.get_node_latlon(node)
 
@@ -198,7 +220,11 @@ class BookingService:
         olat, olon = self.map_service.get_node_latlon(origin_node)
         dlat, dlon = self.map_service.get_node_latlon(destination_node)
 
+<<<<<<< HEAD
         booking_id = f"GRAB_{uuid.uuid4().hex[:6].upper()}"
+=======
+        booking_id = f"UET_{uuid.uuid4().hex[:6].upper()}"
+>>>>>>> 9b53d12 (Update database and login/signin)
         now = time.time()
 
         booking = BookingDTO(
@@ -224,6 +250,7 @@ class BookingService:
         )
 
         self.bookings[booking_id] = booking
+<<<<<<< HEAD
         event_bus.publish(EventType.BOOKING_CREATED, booking)
         return ServiceResult.ok(booking)
 
@@ -242,6 +269,9 @@ class BookingService:
         booking.status = BookingState.CANCELLED
         booking.cancel_reason = "Khách hàng chủ động hủy chuyến"
         event_bus.publish(EventType.REQUEST_CANCELLED, booking)
+=======
+        event_bus.publish(EventType.REQUEST_CREATED, booking)
+>>>>>>> 9b53d12 (Update database and login/signin)
         return ServiceResult.ok(booking)
 
     # =========================================================================
@@ -319,6 +349,7 @@ class BookingService:
     # =========================================================================
     # Quyết định của Tài xế: Chấp nhận hoặc Từ chối
     # =========================================================================
+<<<<<<< HEAD
     def driver_respond_trip(
         self,
         driver_id: str,
@@ -326,6 +357,9 @@ class BookingService:
         decision: str,
         current_position: Optional[Tuple[float, float]] = None,
     ) -> ServiceResult[BookingDTO]:
+=======
+    def driver_respond_trip(self, driver_id: str, booking_id: str, decision: str) -> ServiceResult[BookingDTO]:
+>>>>>>> 9b53d12 (Update database and login/signin)
         """
         Tài xế có thể lựa chọn đón khách hoặc không:
         - "accept": Nhận cuốc, chuyển trạng thái cuốc sang MATCHED, khóa cuốc khỏi các tài xế khác.
@@ -344,6 +378,7 @@ class BookingService:
         if decision_clean == "accept":
             if booking.status != BookingState.WAITING:
                 return ServiceResult.fail(f"Cuốc xe không còn khả dụng (Trạng thái hiện tại: {booking.status.value})")
+<<<<<<< HEAD
             driver_has_active_booking = any(
                 existing.driver
                 and existing.driver.driver_id == driver_id
@@ -365,16 +400,21 @@ class BookingService:
                 driver.current_node = nearest_node.data
                 driver.current_lat = round(latitude, 6)
                 driver.current_lon = round(longitude, 6)
+=======
+>>>>>>> 9b53d12 (Update database and login/signin)
 
             # Tính đường đi đón khách từ vị trí hiện tại của tài xế
             pickup_route = self.map_service.calculate_route(driver.current_node, booking.origin_node)
             pickup_coords = []
             if pickup_route.success and pickup_route.data:
                 pickup_coords = [[round(lat, 6), round(lon, 6)] for lat, lon in pickup_route.data.geometry_coords]
+<<<<<<< HEAD
                 if current_position is not None:
                     start_position = [driver.current_lat, driver.current_lon]
                     if start_position != pickup_coords[0]:
                         pickup_coords.insert(0, start_position)
+=======
+>>>>>>> 9b53d12 (Update database and login/signin)
 
             # Gán tài xế vào cuốc
             booking.driver = driver
@@ -397,6 +437,7 @@ class BookingService:
 
         return ServiceResult.fail(f"Quyết định không hợp lệ: {decision} (chỉ chấp nhận 'accept' hoặc 'decline')")
 
+<<<<<<< HEAD
     @staticmethod
     def _distance_between_coordinates(start: List[float], end: List[float]) -> float:
         earth_radius_meters = 6_371_000
@@ -486,6 +527,8 @@ class BookingService:
 
         return position_updates
 
+=======
+>>>>>>> 9b53d12 (Update database and login/signin)
     # =========================================================================
     # Tiến trình chuyến đi (Tài xế thực hiện)
     # =========================================================================
@@ -508,9 +551,12 @@ class BookingService:
             booking.status = BookingState.PICKING_UP
             booking.current_driver_lat = booking.origin_lat
             booking.current_driver_lon = booking.origin_lon
+<<<<<<< HEAD
             booking.driver.current_node = booking.origin_node
             booking.driver.current_lat = booking.origin_lat
             booking.driver.current_lon = booking.origin_lon
+=======
+>>>>>>> 9b53d12 (Update database and login/signin)
             event_bus.publish(EventType.REQUEST_PICKED_UP, booking)
             return ServiceResult.ok(booking)
 
@@ -622,10 +668,13 @@ class BookingService:
             "total_drivers": len(self.drivers),
             "waiting_trips_count": len(waiting_trips_data),
             "active_trips_count": len(active_trips_data),
+<<<<<<< HEAD
             "in_transit_trips_count": sum(
                 1 for b in self.bookings.values()
                 if b.status == BookingState.IN_TRANSIT
             ),
+=======
+>>>>>>> 9b53d12 (Update database and login/signin)
             "drivers": drivers_data,
             "waiting_trips": waiting_trips_data,
             "active_trips": active_trips_data,

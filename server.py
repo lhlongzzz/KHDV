@@ -28,10 +28,11 @@ from functools import lru_cache
 from typing import List, Optional, Set
 
 import uvicorn
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi import Depends, FastAPI, Header, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy.orm import Session
 
 # Thêm thư mục hiện tại vào sys.path
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -41,6 +42,12 @@ if CURRENT_DIR not in sys.path:
 from core_engine.entities import Driver, Request, DriverState
 from core_engine.map_network import RealRoadMap
 from core_engine.simulator import SimulationEngine
+<<<<<<< HEAD
+=======
+from database.db import get_db, init_db
+from services.auth_service.contracts import UserRole
+from services.auth_service.service import AuthService
+>>>>>>> 9b53d12 (Update database and login/signin)
 from services.base import EventType, event_bus
 from services.benchmark_service import run_benchmark
 from services.booking_service.service import BookingService
@@ -65,6 +72,10 @@ STRATEGY_ALIASES = {
 road_map: Optional[RealRoadMap] = None
 map_service: Optional[MapService] = None
 booking_service: Optional[BookingService] = None
+<<<<<<< HEAD
+=======
+auth_service: AuthService = AuthService()
+>>>>>>> 9b53d12 (Update database and login/signin)
 map_nodes_cache: Optional[List[dict]] = None
 main_loop: Optional[asyncio.AbstractEventLoop] = None
 
@@ -101,6 +112,8 @@ os.makedirs(STATIC_DIR, exist_ok=True)
 async def lifespan(app: FastAPI):
     global road_map, map_service, booking_service, map_nodes_cache, main_loop
     main_loop = asyncio.get_running_loop()
+    init_db()
+    print("[Server] ✓ Database SQLite (uetransport.db) đã sẵn sàng.")
     print("\n[Server] Đang nạp bản đồ giao thông Hoàn Kiếm, Hà Nội...")
     map_service = MapService(place_name="Hoan Kiem, Hanoi, Vietnam")
     map_result = map_service.initialize()
@@ -160,11 +173,16 @@ async def lifespan(app: FastAPI):
             })
 
         def _on_booking_picked_up(b):
+<<<<<<< HEAD
             send_ws_event({"type": "event_trip_action", "booking_id": b.booking_id, "action": "arrived_pickup", "trip_status": b.status.value})
+=======
+            send_ws_event({"type": "event_trip_action", "booking_id": b.booking_id, "action": "start_trip", "trip_status": b.status.value})
+>>>>>>> 9b53d12 (Update database and login/signin)
             send_ws_event({"type": "portal_booking_picked_up", "booking_id": b.booking_id})
 
         def _on_booking_completed(b):
             send_ws_event({"type": "event_trip_action", "booking_id": b.booking_id, "action": "complete_trip", "trip_status": b.status.value})
+<<<<<<< HEAD
             send_ws_event({
                 "type": "portal_booking_completed",
                 "booking_id": b.booking_id,
@@ -179,6 +197,15 @@ async def lifespan(app: FastAPI):
             send_ws_event({"type": "portal_booking_cancelled", "booking_id": b.booking_id, "reason": b.cancel_reason})
 
         event_bus.subscribe(EventType.BOOKING_CREATED, _on_booking_created)
+=======
+            send_ws_event({"type": "portal_booking_completed", "booking_id": b.booking_id})
+
+        def _on_booking_cancelled(b):
+            send_ws_event({"type": "event_booking_timeout", "booking_id": b.booking_id, "reason": b.cancel_reason})
+            send_ws_event({"type": "portal_booking_cancelled", "booking_id": b.booking_id, "reason": b.cancel_reason})
+
+        event_bus.subscribe(EventType.REQUEST_CREATED, _on_booking_created)
+>>>>>>> 9b53d12 (Update database and login/signin)
         event_bus.subscribe(EventType.REQUEST_MATCHED, _on_booking_matched)
         event_bus.subscribe(EventType.REQUEST_PICKED_UP, _on_booking_picked_up)
         event_bus.subscribe(EventType.REQUEST_COMPLETED, _on_booking_completed)
@@ -505,7 +532,11 @@ async def get_index():
 
 
 # ============================================================
+<<<<<<< HEAD
 # CỔNG ĐẶT XE & TÀI XẾ GRAB (PASSENGER, DRIVER, MANAGEMENT)
+=======
+# CỔNG ĐẶT XE & TÀI XẾ UETRANSPORT (PASSENGER, DRIVER, MANAGEMENT)
+>>>>>>> 9b53d12 (Update database and login/signin)
 # ============================================================
 @app.get("/portal")
 async def get_portal_page():
@@ -566,6 +597,155 @@ async def get_nearest_node_api(lat: float, lon: float):
     }
 
 
+<<<<<<< HEAD
+=======
+def _sync_auth_profile_to_booking_service(role: str, profile: dict, start_node: Optional[int] = None):
+    """Đồng bộ tài khoản từ SQLite vào BookingService in-memory để có thể đặt xe / nhận cuốc ngay."""
+    if not booking_service:
+        return profile
+    if role == UserRole.CUSTOMER.value:
+        cid = profile["customer_id"]
+        if cid not in booking_service.customers:
+            booking_service.register_customer(
+                name=profile["name"],
+                phone=profile["phone"],
+                email=profile.get("email"),
+                customer_id=cid,
+            )
+    elif role == UserRole.DRIVER.value:
+        did = profile["driver_id"]
+        if did not in booking_service.drivers:
+            res = booking_service.register_driver(
+                name=profile["name"],
+                phone=profile["phone"],
+                vehicle_type=profile.get("vehicle_type", "grab_car"),
+                vehicle_plate=profile.get("vehicle_plate", "29A-888.88"),
+                vehicle_model=profile.get("vehicle_model", "Toyota Vios"),
+                start_node=start_node,
+                driver_id=did,
+            )
+            if res.success and res.data:
+                profile = {
+                    **profile,
+                    "current_node": res.data.current_node,
+                    "current_lat": res.data.current_lat,
+                    "current_lon": res.data.current_lon,
+                }
+        else:
+            d = booking_service.drivers[did]
+            profile = {
+                **profile,
+                "current_node": d.current_node,
+                "current_lat": d.current_lat,
+                "current_lon": d.current_lon,
+            }
+    return profile
+
+
+def get_current_user(authorization: Optional[str] = Header(None)) -> dict:
+    """Dependency xác thực Bearer JWT token."""
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Chưa đăng nhập (thiếu Bearer token)")
+    token = authorization.split(" ", 1)[1].strip()
+    payload = auth_service.decode_token(token)
+    if not payload or "sub" not in payload or "role" not in payload:
+        raise HTTPException(status_code=401, detail="Token không hợp lệ hoặc đã hết hạn")
+    return payload
+
+
+@app.post("/api/auth/register/customer")
+async def auth_register_customer(payload: dict, db: Session = Depends(get_db)):
+    res = auth_service.register_customer(
+        db=db,
+        name=payload.get("name", ""),
+        phone=payload.get("phone", ""),
+        password=payload.get("password", ""),
+        email=payload.get("email"),
+    )
+    if not res.success or not res.data:
+        return JSONResponse({"error": res.error}, status_code=400)
+    profile = _sync_auth_profile_to_booking_service(UserRole.CUSTOMER.value, res.data.profile)
+    return {
+        "status": "ok",
+        "access_token": res.data.access_token,
+        "token_type": res.data.token_type,
+        "role": res.data.role,
+        "user_id": res.data.user_id,
+        "customer": profile,
+    }
+
+
+@app.post("/api/auth/register/driver")
+async def auth_register_driver(payload: dict, db: Session = Depends(get_db)):
+    start_node = payload.get("start_node")
+    if start_node is not None:
+        try:
+            start_node = int(start_node)
+        except (TypeError, ValueError):
+            start_node = None
+
+    res = auth_service.register_driver(
+        db=db,
+        name=payload.get("name", ""),
+        phone=payload.get("phone", ""),
+        password=payload.get("password", ""),
+        vehicle_type=payload.get("vehicle_type", "grab_car"),
+        vehicle_plate=payload.get("vehicle_plate", ""),
+        vehicle_model=payload.get("vehicle_model", ""),
+    )
+    if not res.success or not res.data:
+        return JSONResponse({"error": res.error}, status_code=400)
+    profile = _sync_auth_profile_to_booking_service(UserRole.DRIVER.value, res.data.profile, start_node=start_node)
+    return {
+        "status": "ok",
+        "access_token": res.data.access_token,
+        "token_type": res.data.token_type,
+        "role": res.data.role,
+        "user_id": res.data.user_id,
+        "driver": profile,
+    }
+
+
+@app.post("/api/auth/login")
+async def auth_login(payload: dict, db: Session = Depends(get_db)):
+    role = payload.get("role", UserRole.CUSTOMER.value)
+    start_node = payload.get("start_node")
+    if start_node is not None:
+        try:
+            start_node = int(start_node)
+        except (TypeError, ValueError):
+            start_node = None
+
+    res = auth_service.login(
+        db=db,
+        phone=payload.get("phone", ""),
+        password=payload.get("password", ""),
+        role=role,
+    )
+    if not res.success or not res.data:
+        return JSONResponse({"error": res.error}, status_code=401)
+    profile = _sync_auth_profile_to_booking_service(role, res.data.profile, start_node=start_node)
+    key = "customer" if role == UserRole.CUSTOMER.value else "driver"
+    return {
+        "status": "ok",
+        "access_token": res.data.access_token,
+        "token_type": res.data.token_type,
+        "role": res.data.role,
+        "user_id": res.data.user_id,
+        key: profile,
+    }
+
+
+@app.get("/api/auth/me")
+async def auth_me(current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
+    res = auth_service.get_user_profile(db, current_user["sub"], current_user["role"])
+    if not res.success or not res.data:
+        return JSONResponse({"error": res.error}, status_code=404)
+    profile = _sync_auth_profile_to_booking_service(current_user["role"], res.data["user"])
+    return {"status": "ok", "role": current_user["role"], "user": profile}
+
+
+>>>>>>> 9b53d12 (Update database and login/signin)
 @app.post("/api/customer/register")
 async def register_customer_api(payload: dict):
     if not booking_service:
@@ -712,6 +892,27 @@ async def book_trip_api(payload: dict):
         destination_address=destination_address,
     )
     if not res.success or not res.data:
+<<<<<<< HEAD
+=======
+        # Tự động khôi phục hồ sơ khách hàng nếu server vừa khởi động lại mà khách gửi yêu cầu đặt
+        if "Không tìm thấy khách hàng" in str(res.error) and payload.get("customer_name"):
+            c_res = booking_service.register_customer(
+                name=payload.get("customer_name", "Khách hàng"),
+                phone=payload.get("customer_phone", "0912 345 678"),
+                email=payload.get("customer_email")
+            )
+            if c_res.success and c_res.data:
+                customer_id = c_res.data.customer_id
+                res = booking_service.create_booking(
+                    customer_id=customer_id,
+                    origin_node=origin_node,
+                    destination_node=destination_node,
+                    service_type=service_type,
+                    origin_address=origin_address,
+                    destination_address=destination_address,
+                )
+    if not res.success or not res.data:
+>>>>>>> 9b53d12 (Update database and login/signin)
         return JSONResponse({"error": res.error}, status_code=400)
     b = res.data
     return {
@@ -738,6 +939,7 @@ async def book_trip_api(payload: dict):
     }
 
 
+<<<<<<< HEAD
 @app.post("/api/trip/{booking_id}/cancel")
 async def cancel_trip_api(booking_id: str, payload: dict):
     if not booking_service:
@@ -760,6 +962,8 @@ async def cancel_trip_api(booking_id: str, payload: dict):
     }
 
 
+=======
+>>>>>>> 9b53d12 (Update database and login/signin)
 @app.get("/api/trip/{booking_id}")
 async def get_trip_details_api(booking_id: str):
     if not booking_service:
@@ -820,6 +1024,7 @@ async def driver_decision_api(payload: dict):
     except KeyError as e:
         return JSONResponse({"error": f"Thiếu trường dữ liệu: {e}"}, status_code=400)
 
+<<<<<<< HEAD
     current_position = None
     if "current_lat" in payload or "current_lon" in payload:
         try:
@@ -842,6 +1047,9 @@ async def driver_decision_api(payload: dict):
         decision,
         current_position=current_position,
     )
+=======
+    res = booking_service.driver_respond_trip(driver_id, booking_id, decision)
+>>>>>>> 9b53d12 (Update database and login/signin)
     if not res.success or not res.data:
         return JSONResponse({"error": res.error}, status_code=400)
     b = res.data
@@ -851,9 +1059,12 @@ async def driver_decision_api(payload: dict):
         "booking_id": b.booking_id,
         "trip_status": b.status.value,
         "driver_id": driver_id,
+<<<<<<< HEAD
         "pickup_route_coords": b.pickup_route_coords,
         "current_driver_lat": b.current_driver_lat,
         "current_driver_lon": b.current_driver_lon,
+=======
+>>>>>>> 9b53d12 (Update database and login/signin)
     }
 
 
@@ -879,6 +1090,7 @@ async def driver_trip_action_api(payload: dict):
         "action": action,
         "trip_status": b.status.value,
     })
+<<<<<<< HEAD
     if b.driver and b.current_driver_lat is not None and b.current_driver_lon is not None:
         send_ws_event({
             "type": "portal_driver_location",
@@ -887,6 +1099,8 @@ async def driver_trip_action_api(payload: dict):
             "lat": b.current_driver_lat,
             "lon": b.current_driver_lon,
         })
+=======
+>>>>>>> 9b53d12 (Update database and login/signin)
 
     return {
         "status": "ok",

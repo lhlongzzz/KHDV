@@ -15,9 +15,15 @@
 
   <style>
     :root {
+<<<<<<< HEAD
       --grab-green: #192A63;
       --grab-green-dark: #101E48;
       --grab-green-light: #E9ECF5;
+=======
+      --grab-green: #00B14F;
+      --grab-green-dark: #008B3E;
+      --grab-green-light: #E8F8F0;
+>>>>>>> 9b53d12 (Update database and login/signin)
       --grab-border: #E2E8F0;
       --grab-text-primary: #1E293B;
       --grab-text-muted: #64748B;
@@ -50,7 +56,11 @@
     }
     .brand-wrap { display: flex; align-items: center; gap: 12px; }
     .grab-badge {
+<<<<<<< HEAD
       background: var(--grab-green);
+=======
+      background: #0e1466;
+>>>>>>> 9b53d12 (Update database and login/signin)
       color: #fff;
       font-weight: 900;
       font-size: 17px;
@@ -156,7 +166,11 @@
       outline: none;
       border-color: var(--grab-green);
       background: #FFFFFF;
+<<<<<<< HEAD
       box-shadow: 0 0 0 3px rgba(25, 42, 99, 0.15);
+=======
+      box-shadow: 0 0 0 3px rgba(0, 177, 79, 0.15);
+>>>>>>> 9b53d12 (Update database and login/signin)
     }
     .form-select {
       padding: 12px 14px;
@@ -186,7 +200,11 @@
       justify-content: center;
       gap: 8px;
       transition: background 0.2s, transform 0.1s;
+<<<<<<< HEAD
       box-shadow: 0 4px 14px rgba(25, 42, 99, 0.3);
+=======
+      box-shadow: 0 4px 14px rgba(0, 177, 79, 0.3);
+>>>>>>> 9b53d12 (Update database and login/signin)
     }
     .btn-primary:hover { background: var(--grab-green-dark); }
     .btn-primary:active { transform: scale(0.98); }
@@ -209,6 +227,68 @@
     }
     .btn-secondary:hover { background: #E2E8F0; }
 
+<<<<<<< HEAD
+=======
+    /* AUTH TABS & USER PILL */
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #F1F5F9;
+      padding: 4px;
+      border-radius: var(--radius-sm);
+    }
+    .auth-tab-btn {
+      padding: 9px 12px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--grab-text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .auth-tab-btn.active {
+      background: #FFFFFF;
+      color: var(--grab-green-dark);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .auth-error-box {
+      display: none;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #B91C1C;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+    }
+    .user-auth-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: #F8FAFC;
+      border: 1px solid var(--grab-border);
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--grab-text-primary);
+    }
+    .btn-logout-mini {
+      background: #FEE2E2;
+      color: #DC2626;
+      border: none;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-logout-mini:hover { background: #FECACA; }
+
+>>>>>>> 9b53d12 (Update database and login/signin)
     /* SERVICE SELECTION TILES */
     .service-grid {
       display: grid;
@@ -230,7 +310,11 @@
     .service-card.selected {
       border-color: var(--grab-green);
       background: var(--grab-green-light);
+<<<<<<< HEAD
       box-shadow: 0 4px 12px rgba(25, 42, 99, 0.15);
+=======
+      box-shadow: 0 4px 12px rgba(0, 177, 79, 0.15);
+>>>>>>> 9b53d12 (Update database and login/signin)
     }
     .service-top { display: flex; align-items: center; justify-content: space-between; }
     .service-icon { font-size: 24px; }
@@ -241,7 +325,11 @@
     /* ESTIMATE PREVIEW BOX */
     .estimate-box {
       background: var(--grab-green-light);
+<<<<<<< HEAD
       border: 1px solid rgba(25, 42, 99, 0.3);
+=======
+      border: 1px solid rgba(0, 177, 79, 0.3);
+>>>>>>> 9b53d12 (Update database and login/signin)
       border-radius: var(--radius-md);
       padding: 14px 16px;
       display: flex;
@@ -426,20 +514,31 @@
     </div>
 
     <div class="header-right">
+<<<<<<< HEAD
+=======
+      <div class="user-auth-pill" id="authUserPill">
+        <span>👤 <span id="authUserName">Khách hàng</span></span>
+        <button class="btn-logout-mini" onclick="logoutCustomer()">Đăng xuất</button>
+      </div>
+>>>>>>> 9b53d12 (Update database and login/signin)
       <div class="ws-status-pill" id="wsPill">
         <div class="ws-dot"></div>
         <span id="wsText">Đang kết nối...</span>
       </div>
+<<<<<<< HEAD
       <a href="/driver" target="_blank" class="nav-link-btn">
         <span>🚗 Mở màn hình Tài xế</span>
       </a>
       <a href="/management" target="_blank" class="nav-link-btn">
         <span>🖥️ Mở Web Quản lý</span>
       </a>
+=======
+>>>>>>> 9b53d12 (Update database and login/signin)
     </div>
   </header>
 
   <!-- =========================================================================
+<<<<<<< HEAD
        WINDOW 1: NHẬP THÔNG TIN KHÁCH HÀNG (CHỈ CÓ FORM, KHÔNG CÓ BẢN ĐỒ)
        ========================================================================= -->
   <div id="viewStep1" class="centered-viewport">
@@ -467,6 +566,64 @@
         <span>Xác nhận & Đi đến trang đặt xe</span>
         <span>&rarr;</span>
       </button>
+=======
+       WINDOW 1: ĐĂNG NHẬP / ĐĂNG KÝ TÀI KHOẢN KHÁCH HÀNG (CHỈ CÓ FORM, KHÔNG CÓ BẢN ĐỒ)
+       ========================================================================= -->
+  <div id="viewStep1" class="centered-viewport">
+    <div class="modal-card">
+      <div class="card-badge">Bước 1 / 2 &bull; Tài khoản Khách hàng</div>
+      <div>
+        <div class="card-title">Chào mừng đến với UETransport</div>
+        <div class="card-subtitle">Đăng nhập hoặc tạo tài khoản mới để đặt xe và lưu thông tin liên hệ.</div>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" id="tabCustLogin" onclick="switchAuthTab('login')">Đăng nhập</button>
+        <button type="button" class="auth-tab-btn" id="tabCustRegister" onclick="switchAuthTab('register')">Đăng ký tài khoản</button>
+      </div>
+
+      <div class="auth-error-box" id="authErrorCust"></div>
+
+      <!-- FORM ĐĂNG NHẬP -->
+      <div id="formCustLogin" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="form-group">
+          <label class="form-label">Số điện thoại *</label>
+          <input type="tel" id="loginCustPhone" class="form-input" placeholder="Ví dụ: 0912 345 678"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mật khẩu *</label>
+          <input type="password" id="loginCustPassword" class="form-input" placeholder="Nhập mật khẩu" onkeydown="if(event.key==='Enter') loginCustomer()"/>
+        </div>
+        <button class="btn-primary" id="btnLoginCust" onclick="loginCustomer()">
+          <span>Đăng nhập & Đi đến trang đặt xe</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+
+      <!-- FORM ĐĂNG KÝ -->
+      <div id="formCustRegister" style="display:none; flex-direction:column; gap:14px;">
+        <div class="form-group">
+          <label class="form-label">Họ và tên khách hàng *</label>
+          <input type="text" id="custName" class="form-input" placeholder="Ví dụ: Nguyễn Thu Trang"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Số điện thoại liên hệ *</label>
+          <input type="tel" id="custPhone" class="form-input" placeholder="Ví dụ: 0912 345 678"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email nhận hóa đơn (Tùy chọn)</label>
+          <input type="email" id="custEmail" class="form-input" placeholder="trang.nguyen@example.com"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mật khẩu (tối thiểu 4 ký tự) *</label>
+          <input type="password" id="custPassword" class="form-input" placeholder="Tạo mật khẩu đăng nhập" onkeydown="if(event.key==='Enter') registerCustomerAccount()"/>
+        </div>
+        <button class="btn-primary" id="btnRegCust" onclick="registerCustomerAccount()">
+          <span>Đăng ký & Đi đến trang đặt xe</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+>>>>>>> 9b53d12 (Update database and login/signin)
     </div>
   </div>
 
@@ -615,7 +772,12 @@
           <button class="btn-primary" id="btnReloadStatus" style="width:100%; padding:12px; font-size:14px; background:var(--grab-green);" onclick="checkBookingStatus(true)">
             <span id="reloadIcon" style="display:inline-block;">🔄</span> <span id="reloadText">Kiểm tra tài xế nhận cuốc (Làm mới)</span>
           </button>
+<<<<<<< HEAD
           <div style="display:flex; justify-content:flex-end; align-items:center; padding:0 4px;">
+=======
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:0 4px;">
+            <span style="font-size:11px; color:var(--grab-green-dark); font-weight:600;" id="realtimeLiveText">🟢 Đang đồng bộ thời gian thực (2s)</span>
+>>>>>>> 9b53d12 (Update database and login/signin)
             <button class="btn-secondary" style="color:var(--grab-red); border-color:#FECACA; padding:6px 12px; font-size:12px;" onclick="cancelBookingManual()">
               <span>Hủy chuyến</span>
             </button>
@@ -713,8 +875,16 @@
     let driverMarker = null;
     let statusPollingTimer = null;
 
+<<<<<<< HEAD
     window.addEventListener('DOMContentLoaded', async () => {
       await loadLandmarks();
+=======
+    const CUST_TOKEN_KEY = 'uet_customer_token';
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadLandmarks();
+      await restoreCustomerSession();
+>>>>>>> 9b53d12 (Update database and login/signin)
       connectWS();
     });
 
@@ -761,6 +931,7 @@
     }
 
     // =========================================================================
+<<<<<<< HEAD
     // 2. BƯỚC 1: XÁC NHẬN THÔNG TIN NGƯỜI DÙNG -> CHUYỂN QUA BƯỚC 2
     // =========================================================================
     async function confirmProfile() {
@@ -797,6 +968,142 @@
       }
     }
 
+=======
+    // 2. BƯỚC 1: ĐĂNG NHẬP / ĐĂNG KÝ TÀI KHOẢN KHÁCH HÀNG -> CHUYỂN QUA BƯỚC 2
+    // =========================================================================
+    function switchAuthTab(mode) {
+      showCustAuthError('');
+      const isLogin = (mode === 'login');
+      document.getElementById('tabCustLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabCustRegister').classList.toggle('active', !isLogin);
+      document.getElementById('formCustLogin').style.display = isLogin ? 'flex' : 'none';
+      document.getElementById('formCustRegister').style.display = isLogin ? 'none' : 'flex';
+    }
+
+    function showCustAuthError(msg) {
+      const box = document.getElementById('authErrorCust');
+      if (!msg) {
+        box.style.display = 'none';
+        box.innerText = '';
+      } else {
+        box.style.display = 'block';
+        box.innerText = msg;
+      }
+    }
+
+    function enterStep2WithCustomer(customer) {
+      state.customer = customer;
+      document.getElementById('greetingText').innerText = `Xin chào, ${customer.name} (${customer.phone}). Vui lòng chọn loại xe và điểm đón/trả:`;
+      document.getElementById('authUserName').innerText = customer.name;
+      document.getElementById('authUserPill').style.display = 'flex';
+
+      document.getElementById('viewStep1').style.display = 'none';
+      document.getElementById('viewStep2').style.display = 'flex';
+      onLocationChange();
+    }
+
+    async function restoreCustomerSession() {
+      const token = localStorage.getItem(CUST_TOKEN_KEY);
+      if (!token) return;
+      try {
+        const res = await fetch('/api/auth/me', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (!res.ok) {
+          localStorage.removeItem(CUST_TOKEN_KEY);
+          return;
+        }
+        const d = await res.json();
+        if (d.status === 'ok' && d.role === 'customer' && d.user) {
+          enterStep2WithCustomer(d.user);
+        } else {
+          localStorage.removeItem(CUST_TOKEN_KEY);
+        }
+      } catch (e) {
+        console.warn('Không thể khôi phục phiên khách hàng:', e);
+      }
+    }
+
+    async function loginCustomer() {
+      showCustAuthError('');
+      const phone = document.getElementById('loginCustPhone').value.trim();
+      const password = document.getElementById('loginCustPassword').value;
+      if (!phone || !password) {
+        showCustAuthError('Vui lòng nhập số điện thoại và mật khẩu.');
+        return;
+      }
+
+      const btn = document.getElementById('btnLoginCust');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone, password, role: 'customer' })
+        });
+        const d = await res.json();
+        if (res.ok && d.access_token && d.customer) {
+          localStorage.setItem(CUST_TOKEN_KEY, d.access_token);
+          enterStep2WithCustomer(d.customer);
+        } else {
+          showCustAuthError(d.error || 'Đăng nhập thất bại.');
+        }
+      } catch (err) {
+        showCustAuthError('Lỗi kết nối máy chủ: ' + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function registerCustomerAccount() {
+      showCustAuthError('');
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const email = document.getElementById('custEmail').value.trim();
+      const password = document.getElementById('custPassword').value;
+
+      if (!name || !phone || !password) {
+        showCustAuthError('Vui lòng điền họ tên, số điện thoại và mật khẩu.');
+        return;
+      }
+
+      const btn = document.getElementById('btnRegCust');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/auth/register/customer', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, phone, email, password })
+        });
+        const d = await res.json();
+        if (res.ok && d.access_token && d.customer) {
+          localStorage.setItem(CUST_TOKEN_KEY, d.access_token);
+          enterStep2WithCustomer(d.customer);
+        } else {
+          showCustAuthError(d.error || 'Không thể đăng ký tài khoản.');
+        }
+      } catch (err) {
+        showCustAuthError('Lỗi kết nối máy chủ: ' + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function logoutCustomer() {
+      localStorage.removeItem(CUST_TOKEN_KEY);
+      state.customer = null;
+      state.activeBookingId = null;
+      state.activeBooking = null;
+      clearInterval(state.countdownTimer);
+      clearInterval(statusPollingTimer);
+      document.getElementById('authUserPill').style.display = 'none';
+      document.getElementById('viewStep2').style.display = 'none';
+      document.getElementById('splitViewLayout').style.display = 'none';
+      document.getElementById('viewStep1').style.display = 'flex';
+      switchAuthTab('login');
+    }
+
+>>>>>>> 9b53d12 (Update database and login/signin)
     function backToStep1() {
       document.getElementById('viewStep2').style.display = 'none';
       document.getElementById('viewStep1').style.display = 'flex';
@@ -883,6 +1190,12 @@
 
       const payload = {
         customer_id: state.customer.customer_id,
+<<<<<<< HEAD
+=======
+        customer_name: state.customer.name,
+        customer_phone: state.customer.phone,
+        customer_email: state.customer.email || null,
+>>>>>>> 9b53d12 (Update database and login/signin)
         origin_node: state.pickupNode,
         destination_node: state.dropoffNode,
         service_type: state.selectedService,
@@ -894,9 +1207,19 @@
         document.getElementById('btnConfirmBook').disabled = true;
         document.getElementById('btnConfirmBook').innerText = "Đang gửi yêu cầu...";
 
+<<<<<<< HEAD
         const res = await fetch('/api/trip/book', {
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
+=======
+        const reqHeaders = {'Content-Type': 'application/json'};
+        const token = localStorage.getItem(CUST_TOKEN_KEY);
+        if (token) reqHeaders['Authorization'] = `Bearer ${token}`;
+
+        const res = await fetch('/api/trip/book', {
+          method: 'POST',
+          headers: reqHeaders,
+>>>>>>> 9b53d12 (Update database and login/signin)
           body: JSON.stringify(payload)
         });
         const data = await res.json();
@@ -998,7 +1321,11 @@
       // Tuyến đường
       if (booking.trip_route_coords && booking.trip_route_coords.length > 0) {
         routeLine = L.polyline(booking.trip_route_coords, {
+<<<<<<< HEAD
           color: '#192A63',
+=======
+          color: '#00B14F',
+>>>>>>> 9b53d12 (Update database and login/signin)
           weight: 5,
           opacity: 0.85
         }).addTo(passengerMap);
@@ -1023,7 +1350,11 @@
 
         if (state.secondsRemaining <= 0) {
           clearInterval(state.countdownTimer);
+<<<<<<< HEAD
           checkBookingStatus(false);
+=======
+          handleTripTimedOut();
+>>>>>>> 9b53d12 (Update database and login/signin)
         }
       }, 1000);
     }
@@ -1036,12 +1367,17 @@
       if (el) el.innerText = str;
     }
 
+<<<<<<< HEAD
     function handleTripCancelled(reason) {
+=======
+    function handleTripTimedOut() {
+>>>>>>> 9b53d12 (Update database and login/signin)
       clearInterval(statusPollingTimer);
       document.getElementById('stateWaiting').style.display = 'none';
       document.getElementById('stateMatched').style.display = 'none';
       document.getElementById('stateFinished').style.display = 'flex';
 
+<<<<<<< HEAD
       const automatic = (reason || '').toLowerCase().includes('5 phút')
         || (reason || '').toLowerCase().includes('tự động hủy');
       document.getElementById('finishIcon').innerText = automatic ? '⏰' : '❌';
@@ -1051,10 +1387,16 @@
       document.getElementById('finishDesc').innerText = automatic
         ? 'Rất tiếc, hiện tại không có tài xế nào nhận chuyến trong khu vực. Vui lòng thử lại sau ít phút!'
         : 'Yêu cầu đặt xe của bạn đã được hủy thành công.';
+=======
+      document.getElementById('finishIcon').innerText = '⏰';
+      document.getElementById('finishTitle').innerText = 'Chuyến đi tự động hủy sau 5 phút';
+      document.getElementById('finishDesc').innerText = 'Rất tiếc, hiện tại không có tài xế nào nhận chuyến trong khu vực. Vui lòng thử lại sau ít phút!';
+>>>>>>> 9b53d12 (Update database and login/signin)
     }
 
     async function cancelBookingManual() {
       if (!confirm("Bạn có chắc chắn muốn hủy chuyến xe này?")) return;
+<<<<<<< HEAD
       if (!state.activeBookingId || !state.customer || !state.customer.customer_id) return;
 
       try {
@@ -1073,6 +1415,18 @@
       } catch (err) {
         alert('Không thể kết nối máy chủ để hủy chuyến. Vui lòng thử lại.');
       }
+=======
+      clearInterval(state.countdownTimer);
+      clearInterval(statusPollingTimer);
+      
+      document.getElementById('stateWaiting').style.display = 'none';
+      document.getElementById('stateMatched').style.display = 'none';
+      document.getElementById('stateFinished').style.display = 'flex';
+
+      document.getElementById('finishIcon').innerText = '❌';
+      document.getElementById('finishTitle').innerText = 'Bạn đã hủy chuyến đi';
+      document.getElementById('finishDesc').innerText = 'Yêu cầu đặt xe của bạn đã được hủy thành công.';
+>>>>>>> 9b53d12 (Update database and login/signin)
     }
 
     function startNewBookingFlow() {
@@ -1128,7 +1482,11 @@
         } else if (data.status === 'CANCELLED') {
           clearInterval(state.countdownTimer);
           clearInterval(statusPollingTimer);
+<<<<<<< HEAD
           handleTripCancelled(data.cancel_reason);
+=======
+          handleTripTimedOut();
+>>>>>>> 9b53d12 (Update database and login/signin)
         }
       } catch (err) {
         console.error("Lỗi cập nhật trạng thái chuyến:", err);
@@ -1186,7 +1544,11 @@
       // Cập nhật trạng thái cuốc xe theo thời gian thực
       if ((msg.type === 'event_trip_action' || msg.type === 'portal_booking_picked_up' || msg.type === 'portal_booking_completed') && msg.booking_id === state.activeBookingId) {
         if (msg.type === 'portal_booking_picked_up') {
+<<<<<<< HEAD
           onTripActionUpdate({ action: 'arrived_pickup' });
+=======
+          onTripActionUpdate({ action: 'start_trip' });
+>>>>>>> 9b53d12 (Update database and login/signin)
         } else if (msg.type === 'portal_booking_completed') {
           onTripActionUpdate({ action: 'complete_trip' });
         } else {
@@ -1198,7 +1560,11 @@
       if ((msg.type === 'event_booking_timeout' || msg.type === 'portal_booking_cancelled') && msg.booking_id === state.activeBookingId) {
         clearInterval(state.countdownTimer);
         clearInterval(statusPollingTimer);
+<<<<<<< HEAD
         handleTripCancelled(msg.reason);
+=======
+        handleTripTimedOut();
+>>>>>>> 9b53d12 (Update database and login/signin)
       }
     }
 

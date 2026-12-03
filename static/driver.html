@@ -15,6 +15,7 @@
 
   <style>
     :root {
+<<<<<<< HEAD
       --grab-green: #192A63;
       --grab-green-dark: #101E48;
       --grab-dark: #F4F6FA;
@@ -23,12 +24,26 @@
       --border-dark: #DDE2EC;
       --text-light: #192A63;
       --text-muted: #475569;
+=======
+      --grab-green: #00B14F;
+      --grab-green-dark: #008B3E;
+      --grab-dark: #121820;
+      --grab-dark-card: #1C2430;
+      --grab-dark-sub: #252F3E;
+      --border-dark: rgba(255,255,255,0.1);
+      --text-light: #F8FAFC;
+      --text-muted: #94A3B8;
+>>>>>>> 9b53d12 (Update database and login/signin)
       --grab-red: #EF4444;
       --grab-yellow: #F59E0B;
       --radius-sm: 8px;
       --radius-md: 14px;
       --radius-lg: 20px;
+<<<<<<< HEAD
       --shadow-lg: 0 12px 28px rgba(25,42,99,0.12);
+=======
+      --shadow-lg: 0 16px 36px rgba(0,0,0,0.4);
+>>>>>>> 9b53d12 (Update database and login/signin)
     }
 
     * { margin:0; padding:0; box-sizing:border-box; font-family: 'Public Sans', sans-serif; }
@@ -48,7 +63,11 @@
     }
     .brand-wrap { display: flex; align-items: center; gap: 12px; }
     .grab-badge {
+<<<<<<< HEAD
       background: var(--grab-green);
+=======
+      background: #0e1466;
+>>>>>>> 9b53d12 (Update database and login/signin)
       color: #fff;
       font-weight: 900;
       font-size: 16px;
@@ -56,7 +75,11 @@
       border-radius: 6px;
       letter-spacing: -0.5px;
     }
+<<<<<<< HEAD
     .brand-text h1 { font-size: 15px; font-weight: 800; color: var(--text-light); }
+=======
+    .brand-text h1 { font-size: 15px; font-weight: 800; color: #fff; }
+>>>>>>> 9b53d12 (Update database and login/signin)
     .brand-text p { font-size: 11px; color: var(--text-muted); }
 
     .header-right { display: flex; align-items: center; gap: 12px; }
@@ -74,7 +97,11 @@
       gap: 6px;
       transition: all 0.2s;
     }
+<<<<<<< HEAD
     .nav-btn:hover { background: #E9ECF5; }
+=======
+    .nav-btn:hover { background: #334155; }
+>>>>>>> 9b53d12 (Update database and login/signin)
 
     /* =========================================================================
        MÀN HÌNH BAN ĐẦU: FORM NHẬP THÔNG TIN TÀI XẾ (CENTERED VIEWPORT)
@@ -85,7 +112,11 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
+<<<<<<< HEAD
       background: var(--grab-dark);
+=======
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+>>>>>>> 9b53d12 (Update database and login/signin)
       overflow-y: auto;
     }
 
@@ -111,7 +142,11 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+<<<<<<< HEAD
       background: rgba(25, 42, 99, 0.15);
+=======
+      background: rgba(0, 177, 79, 0.15);
+>>>>>>> 9b53d12 (Update database and login/signin)
       color: var(--grab-green);
       font-size: 12px;
       font-weight: 800;
@@ -119,7 +154,11 @@
       border-radius: 20px;
       width: fit-content;
     }
+<<<<<<< HEAD
     .onboard-title { font-size: 22px; font-weight: 800; color: var(--text-light); }
+=======
+    .onboard-title { font-size: 22px; font-weight: 800; color: #fff; }
+>>>>>>> 9b53d12 (Update database and login/signin)
     .onboard-subtitle { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
 
     .form-group { display: flex; flex-direction: column; gap: 6px; }
@@ -129,8 +168,13 @@
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-dark);
       font-size: 14px;
+<<<<<<< HEAD
       background: #FFFFFF;
       color: var(--text-light);
+=======
+      background: var(--grab-dark);
+      color: #fff;
+>>>>>>> 9b53d12 (Update database and login/signin)
       transition: border 0.2s;
     }
     .form-input:focus { outline: none; border-color: var(--grab-green); }
@@ -139,12 +183,79 @@
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-dark);
       font-size: 14px;
+<<<<<<< HEAD
       background: #FFFFFF;
       color: var(--text-light);
+=======
+      background: var(--grab-dark);
+      color: #fff;
+>>>>>>> 9b53d12 (Update database and login/signin)
       cursor: pointer;
     }
     .form-select:focus { outline: none; border-color: var(--grab-green); }
 
+<<<<<<< HEAD
+=======
+    /* AUTH TABS & USER PILL */
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--grab-dark);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-dark);
+    }
+    .auth-tab-btn {
+      padding: 9px 12px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .auth-tab-btn.active {
+      background: var(--grab-dark-sub);
+      color: var(--grab-green);
+    }
+    .auth-error-box {
+      display: none;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #FCA5A5;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+    }
+    .driver-auth-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: var(--grab-dark-sub);
+      border: 1px solid var(--border-dark);
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-light);
+    }
+    .btn-logout-mini {
+      background: rgba(239, 68, 68, 0.2);
+      color: #FCA5A5;
+      border: none;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-logout-mini:hover { background: rgba(239, 68, 68, 0.35); }
+
+>>>>>>> 9b53d12 (Update database and login/signin)
     /* =========================================================================
        GIAO DIỆN CHÍNH CỦA TÀI XẾ: CỬA SỔ NHẬN CUỐC + BẢN ĐỒ
        ========================================================================= */
@@ -169,7 +280,11 @@
     #map-container {
       flex: 1;
       position: relative;
+<<<<<<< HEAD
       background: var(--grab-dark);
+=======
+      background: #000;
+>>>>>>> 9b53d12 (Update database and login/signin)
     }
     #map { width: 100%; height: 100%; }
 
@@ -185,10 +300,17 @@
     .driver-profile { display: flex; align-items: center; gap: 12px; }
     .driver-avatar-circle {
       width: 44px; height: 44px; border-radius: 50%;
+<<<<<<< HEAD
       background: #E9ECF5; display: flex; align-items: center; justify-content: center;
       font-size: 22px; border: 2px solid var(--grab-green);
     }
     .driver-title { font-size: 15px; font-weight: 800; color: var(--text-light); }
+=======
+      background: #334155; display: flex; align-items: center; justify-content: center;
+      font-size: 22px; border: 2px solid var(--grab-green);
+    }
+    .driver-title { font-size: 15px; font-weight: 800; color: #fff; }
+>>>>>>> 9b53d12 (Update database and login/signin)
     .driver-subtitle { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
     .toggle-online-btn {
@@ -204,25 +326,42 @@
       transition: all 0.2s;
     }
     .toggle-online-btn.online { background: var(--grab-green); color: #fff; }
+<<<<<<< HEAD
     .toggle-online-btn.offline { background: #E9ECF5; color: #334155; border: 1px solid #CBD3E1; }
+=======
+    .toggle-online-btn.offline { background: #475569; color: #CBD5E1; }
+>>>>>>> 9b53d12 (Update database and login/signin)
 
     /* SHIFT STATS */
     .shift-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
       padding: 12px 20px;
+<<<<<<< HEAD
       background: var(--grab-dark-sub);
       border-bottom: 1px solid var(--border-dark);
     }
     .stat-col { text-align: center; }
     .stat-value { font-size: 18px; font-weight: 800; color: var(--text-light); }
+=======
+      background: rgba(0,0,0,0.25);
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .stat-col { text-align: center; }
+    .stat-value { font-size: 18px; font-weight: 800; color: #fff; }
+>>>>>>> 9b53d12 (Update database and login/signin)
     .stat-label { font-size: 11px; color: var(--text-muted); }
 
     /* FILTER VEHICLE BADGE */
     .filter-vehicle-notice {
       padding: 8px 18px;
+<<<<<<< HEAD
       background: rgba(25, 42, 99, 0.12);
       border-bottom: 1px solid rgba(25, 42, 99, 0.25);
+=======
+      background: rgba(0, 177, 79, 0.12);
+      border-bottom: 1px solid rgba(0, 177, 79, 0.25);
+>>>>>>> 9b53d12 (Update database and login/signin)
       font-size: 11px;
       font-weight: 700;
       color: var(--grab-green);
@@ -237,9 +376,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+<<<<<<< HEAD
       border-bottom: 1px solid var(--border-dark);
     }
     .job-feed-title { font-size: 13px; font-weight: 800; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; }
+=======
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .job-feed-title { font-size: 13px; font-weight: 800; color: #fff; text-transform: uppercase; letter-spacing: 0.5px; }
+>>>>>>> 9b53d12 (Update database and login/signin)
     .job-feed-badge {
       background: var(--grab-green);
       color: #fff;
@@ -249,9 +394,15 @@
       border-radius: 12px;
     }
     .btn-reload-feed {
+<<<<<<< HEAD
       background: rgba(25, 42, 99, 0.15);
       color: var(--grab-green);
       border: 1px solid rgba(25, 42, 99, 0.35);
+=======
+      background: rgba(0, 177, 79, 0.15);
+      color: var(--grab-green);
+      border: 1px solid rgba(0, 177, 79, 0.35);
+>>>>>>> 9b53d12 (Update database and login/signin)
       padding: 5px 12px;
       border-radius: 8px;
       font-size: 12px;
@@ -267,8 +418,13 @@
       color: #fff;
     }
     .btn-back-header {
+<<<<<<< HEAD
       background: #E9ECF5;
       color: #334155;
+=======
+      background: rgba(255, 255, 255, 0.05);
+      color: #94A3B8;
+>>>>>>> 9b53d12 (Update database and login/signin)
       border: 1px solid var(--border-dark);
       padding: 6px 12px;
       border-radius: 8px;
@@ -281,9 +437,15 @@
       transition: all 0.2s;
     }
     .btn-back-header:hover {
+<<<<<<< HEAD
       color: #192A63;
       border-color: #94A3B8;
       background: #DDE2EC;
+=======
+      color: #fff;
+      border-color: #64748B;
+      background: rgba(255, 255, 255, 0.1);
+>>>>>>> 9b53d12 (Update database and login/signin)
     }
     .job-feed-scroll {
       flex: 1;
@@ -298,10 +460,17 @@
       width: 6px;
     }
     .job-feed-scroll::-webkit-scrollbar-track {
+<<<<<<< HEAD
       background: #F4F6FA;
     }
     .job-feed-scroll::-webkit-scrollbar-thumb {
       background: #CBD3E1;
+=======
+      background: rgba(0, 0, 0, 0.2);
+    }
+    .job-feed-scroll::-webkit-scrollbar-thumb {
+      background: #334155;
+>>>>>>> 9b53d12 (Update database and login/signin)
       border-radius: 4px;
     }
     .job-feed-scroll::-webkit-scrollbar-thumb:hover {
@@ -319,11 +488,19 @@
       gap: 8px;
       flex-shrink: 0;
     }
+<<<<<<< HEAD
     .job-card:hover { border-color: var(--grab-green); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(25,42,99,0.12); }
     .job-card-top { display: flex; justify-content: space-between; align-items: flex-start; }
     .job-fare { font-size: 17px; font-weight: 800; color: var(--grab-green); }
     .job-service-tag {
       background: rgba(25, 42, 99, 0.2);
+=======
+    .job-card:hover { border-color: var(--grab-green); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+    .job-card-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .job-fare { font-size: 17px; font-weight: 800; color: var(--grab-green); }
+    .job-service-tag {
+      background: rgba(0, 177, 79, 0.2);
+>>>>>>> 9b53d12 (Update database and login/signin)
       color: var(--grab-green);
       font-size: 11px;
       font-weight: 700;
@@ -339,7 +516,11 @@
     /* JOB DETAIL POPUP (ACCEPT OR DECLINE) */
     .detail-card {
       background: var(--grab-dark-card);
+<<<<<<< HEAD
       border: 1px solid var(--border-dark);
+=======
+      border: 1px solid rgba(255,255,255,0.15);
+>>>>>>> 9b53d12 (Update database and login/signin)
       border-radius: var(--radius-lg);
       padding: 20px;
       margin: 16px;
@@ -379,8 +560,13 @@
     }
     .btn-accept:hover { background: var(--grab-green-dark); }
     .btn-decline {
+<<<<<<< HEAD
       background: #E9ECF5;
       color: #334155;
+=======
+      background: #334155;
+      color: #fff;
+>>>>>>> 9b53d12 (Update database and login/signin)
       border: 1px solid var(--border-dark);
       padding: 14px;
       border-radius: var(--radius-md);
@@ -393,7 +579,11 @@
       gap: 6px;
       transition: background 0.2s;
     }
+<<<<<<< HEAD
     .btn-decline:hover { background: #DDE2EC; }
+=======
+    .btn-decline:hover { background: #475569; }
+>>>>>>> 9b53d12 (Update database and login/signin)
 
     /* NAVIGATION HUD */
     .hud-card {
@@ -453,16 +643,24 @@
     </div>
 
     <div class="header-right">
+<<<<<<< HEAD
       <a href="/passenger" target="_blank" class="nav-btn">
         <span>👤 Mở màn hình Khách hàng</span>
       </a>
       <a href="/management" target="_blank" class="nav-btn">
         <span>🖥️ Mở Web Quản lý</span>
       </a>
+=======
+      <div class="driver-auth-pill" id="driverAuthPill">
+        <span>🚘 <span id="driverAuthName">Tài xế</span></span>
+        <button class="btn-logout-mini" onclick="logoutDriver()">Đăng xuất</button>
+      </div>
+>>>>>>> 9b53d12 (Update database and login/signin)
     </div>
   </header>
 
   <!-- =========================================================================
+<<<<<<< HEAD
        WINDOW 1: NHẬP THÔNG TIN TÀI XẾ (KHI MỚI VÀO WEB)
        ========================================================================= -->
   <div id="driverOnboardViewport">
@@ -512,6 +710,94 @@
         <span>XÁC NHẬN & VÀO CỬA SỔ NHẬN CUỐC</span>
         <span>&rarr;</span>
       </button>
+=======
+       WINDOW 1: ĐĂNG NHẬP / ĐĂNG KÝ TÀI XẾ ĐỐI TÁC (KHI MỚI VÀO WEB)
+       ========================================================================= -->
+  <div id="driverOnboardViewport">
+    <div class="onboard-card">
+      <div class="onboard-badge">Tài khoản Đối tác &bull; Bắt đầu ca</div>
+      <div>
+        <div class="onboard-title">Cổng Tài xế UETransport</div>
+        <div class="onboard-subtitle">Đăng nhập tài khoản đã lưu hoặc đăng ký đối tác mới để vào cửa sổ nhận cuốc.</div>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" id="tabDrvLogin" onclick="switchDriverAuthTab('login')">Đăng nhập</button>
+        <button type="button" class="auth-tab-btn" id="tabDrvRegister" onclick="switchDriverAuthTab('register')">Đăng ký Đối tác</button>
+      </div>
+
+      <div class="auth-error-box" id="authErrorDrv"></div>
+
+      <!-- FORM ĐĂNG NHẬP TÀI XẾ -->
+      <div id="formDrvLogin" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="form-group">
+          <label class="form-label">Số điện thoại tài xế *</label>
+          <input type="tel" id="loginDrvPhone" class="form-input" placeholder="Ví dụ: 0988 765 432"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mật khẩu *</label>
+          <input type="password" id="loginDrvPassword" class="form-input" placeholder="Nhập mật khẩu" onkeydown="if(event.key==='Enter') loginDriver()"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Điểm đỗ bắt đầu (Vị trí hiện tại):</label>
+          <select id="loginDrvStartNode" class="form-select">
+            <option value="">-- Đang tải danh sách địa danh Hoàn Kiếm... --</option>
+          </select>
+        </div>
+        <button class="btn-accept" id="btnLoginDrv" style="width:100%; margin-top:6px;" onclick="loginDriver()">
+          <span>ĐĂNG NHẬP & VÀO CỬA SỔ NHẬN CUỐC</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+
+      <!-- FORM ĐĂNG KÝ TÀI XẾ MỚI -->
+      <div id="formDrvRegister" style="display:none; flex-direction:column; gap:14px;">
+        <div class="form-group">
+          <label class="form-label">Họ và tên tài xế *</label>
+          <input type="text" id="inpDriverName" class="form-input" placeholder="Ví dụ: Trần Đình Trọng"/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Số điện thoại *</label>
+          <input type="tel" id="inpDriverPhone" class="form-input" placeholder="Ví dụ: 0988 765 432"/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Mật khẩu (tối thiểu 4 ký tự) *</label>
+          <input type="password" id="inpDriverPassword" class="form-input" placeholder="Tạo mật khẩu đăng nhập"/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Loại xe đăng ký chạy *</label>
+          <select id="inpDriverType" class="form-select" onchange="onDriverVehicleTypeChange()">
+            <option value="grab_bike">🛵 Xe máy (UETransportBike / Xe ôm)</option>
+            <option value="grab_car">🚗 Ô tô (UETransportCar / Plus / Share)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Biển số xe *</label>
+          <input type="text" id="inpDriverPlate" class="form-input" value="29B1-234.56" placeholder="29B1-234.56"/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Mẫu mã xe / Dòng xe *</label>
+          <input type="text" id="inpDriverModel" class="form-input" value="Honda Wave Alpha" placeholder="Ví dụ: Honda Wave Alpha"/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Điểm đỗ bắt đầu (Vị trí hiện tại):</label>
+          <select id="inpDriverStartNode" class="form-select">
+            <option value="">-- Đang tải danh sách địa danh Hoàn Kiếm... --</option>
+          </select>
+        </div>
+
+        <button class="btn-accept" id="btnRegDrv" style="width:100%; margin-top:6px;" onclick="registerDriverSession()">
+          <span>ĐĂNG KÝ & VÀO CỬA SỔ NHẬN CUỐC</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+>>>>>>> 9b53d12 (Update database and login/signin)
     </div>
   </div>
 
@@ -592,7 +878,11 @@
             </div>
             <div style="text-align:right;">
               <div style="font-size:11px; color:var(--text-muted);">Đón cách bạn</div>
+<<<<<<< HEAD
               <div style="font-size:14px; font-weight:700; color:var(--text-light);" id="mdlDistanceEta">450 m (~2 phút)</div>
+=======
+              <div style="font-size:14px; font-weight:700; color:#fff;" id="mdlDistanceEta">450 m (~2 phút)</div>
+>>>>>>> 9b53d12 (Update database and login/signin)
             </div>
           </div>
 
@@ -602,6 +892,7 @@
           </div>
 
           <!-- THÔNG TIN KHÁCH HÀNG & LỘ TRÌNH -->
+<<<<<<< HEAD
           <div style="background:#F4F6FA; border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:8px;">
             <div style="display:flex; align-items:center; gap:8px;">
               <span style="font-size:16px;">👤</span>
@@ -614,6 +905,20 @@
               🟢 <strong>Điểm đón:</strong> <span id="mdlPickup">Hồ Hoàn Kiếm</span>
             </div>
             <div style="font-size:12px; color:#334155;">
+=======
+          <div style="background:rgba(0,0,0,0.3); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:16px;">👤</span>
+              <div>
+                <strong style="color:#fff; font-size:13px;" id="mdlCustName">Nguyễn Thu Trang</strong>
+                <span style="font-size:11px; color:var(--text-muted); margin-left:6px;" id="mdlCustPhone">0912 345 678</span>
+              </div>
+            </div>
+            <div style="font-size:12px; color:#CBD5E1;">
+              🟢 <strong>Điểm đón:</strong> <span id="mdlPickup">Hồ Hoàn Kiếm</span>
+            </div>
+            <div style="font-size:12px; color:#CBD5E1;">
+>>>>>>> 9b53d12 (Update database and login/signin)
               🔴 <strong>Điểm trả:</strong> <span id="mdlDropoff">Nhà hát Lớn</span>
             </div>
           </div>
@@ -640,14 +945,23 @@
             <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
               <div style="font-size:22px;">👤</div>
               <div>
+<<<<<<< HEAD
                 <div style="font-weight:800; font-size:14px; color:var(--text-light);" id="navCustName">Khách: Nguyễn Thu Trang</div>
+=======
+                <div style="font-weight:800; font-size:14px; color:#fff;" id="navCustName">Khách: Nguyễn Thu Trang</div>
+>>>>>>> 9b53d12 (Update database and login/signin)
                 <div style="font-size:11px; color:var(--text-muted);" id="navCustPhone">0912 345 678</div>
               </div>
             </div>
 
             <div style="font-size:12px; color:var(--text-muted); margin-top:8px;">
+<<<<<<< HEAD
               <div>🟢 <strong>Điểm đón:</strong> <span id="navPickup" style="color:var(--text-light);">Hồ Hoàn Kiếm</span></div>
               <div style="margin-top:4px;">🔴 <strong>Điểm trả:</strong> <span id="navDropoff" style="color:var(--text-light);">Nhà hát Lớn</span></div>
+=======
+              <div>🟢 <strong>Điểm đón:</strong> <span id="navPickup" style="color:#fff;">Hồ Hoàn Kiếm</span></div>
+              <div style="margin-top:4px;">🔴 <strong>Điểm trả:</strong> <span id="navDropoff" style="color:#fff;">Nhà hát Lớn</span></div>
+>>>>>>> 9b53d12 (Update database and login/signin)
             </div>
           </div>
 
@@ -658,7 +972,11 @@
           <button class="btn-nav-action" id="btnStartTrip" style="display:none; background:#2563EB;" onclick="triggerTripAction('start_trip')">
             <span>🚀 Bắt đầu chuyến đi (Khách đã lên xe)</span>
           </button>
+<<<<<<< HEAD
           <button class="btn-nav-action" id="btnFinishTrip" style="display:none; background:#047857;" onclick="triggerTripAction('complete_trip')">
+=======
+          <button class="btn-nav-action" id="btnFinishTrip" style="display:none; background:#059669;" onclick="triggerTripAction('complete_trip')">
+>>>>>>> 9b53d12 (Update database and login/signin)
             <span>🏁 Hoàn thành chuyến đi (Thu tiền & Đóng cuốc)</span>
           </button>
         </div>
@@ -716,8 +1034,16 @@
       } catch (e) {}
     }
 
+<<<<<<< HEAD
     window.addEventListener('DOMContentLoaded', async () => {
       await loadLandmarks();
+=======
+    const DRV_TOKEN_KEY = 'uet_driver_token';
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadLandmarks();
+      await restoreDriverSession();
+>>>>>>> 9b53d12 (Update database and login/signin)
       connectWS();
     });
 
@@ -727,6 +1053,7 @@
         const data = await res.json();
         if (data.landmarks && data.landmarks.length > 0) {
           state.landmarks = data.landmarks;
+<<<<<<< HEAD
           const sel = document.getElementById('inpDriverStartNode');
           sel.innerHTML = '';
           data.landmarks.forEach(lm => {
@@ -734,6 +1061,18 @@
             opt.value = lm.node_id;
             opt.textContent = `${lm.name} (${lm.address})`;
             sel.appendChild(opt);
+=======
+          ['inpDriverStartNode', 'loginDrvStartNode'].forEach(selId => {
+            const sel = document.getElementById(selId);
+            if (!sel) return;
+            sel.innerHTML = '';
+            data.landmarks.forEach(lm => {
+              const opt = document.createElement('option');
+              opt.value = lm.node_id;
+              opt.textContent = `${lm.name} (${lm.address})`;
+              sel.appendChild(opt);
+            });
+>>>>>>> 9b53d12 (Update database and login/signin)
           });
         }
       } catch (e) {
@@ -755,16 +1094,138 @@
     }
 
     // =========================================================================
+<<<<<<< HEAD
     // 1. XÁC NHẬN THÔNG TIN TÀI XẾ -> CHUYỂN QUA CỬA SỔ NHẬN CUỐC
     // =========================================================================
     async function registerDriverSession() {
       const name = document.getElementById('inpDriverName').value.trim();
       const phone = document.getElementById('inpDriverPhone').value.trim();
+=======
+    // 1. ĐĂNG NHẬP / ĐĂNG KÝ TÀI XẾ -> CHUYỂN QUA CỬA SỔ NHẬN CUỐC
+    // =========================================================================
+    function switchDriverAuthTab(mode) {
+      showDrvAuthError('');
+      const isLogin = (mode === 'login');
+      document.getElementById('tabDrvLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabDrvRegister').classList.toggle('active', !isLogin);
+      document.getElementById('formDrvLogin').style.display = isLogin ? 'flex' : 'none';
+      document.getElementById('formDrvRegister').style.display = isLogin ? 'none' : 'flex';
+    }
+
+    function showDrvAuthError(msg) {
+      const box = document.getElementById('authErrorDrv');
+      if (!msg) {
+        box.style.display = 'none';
+        box.innerText = '';
+      } else {
+        box.style.display = 'block';
+        box.innerText = msg;
+      }
+    }
+
+    function enterDriverWorkspace(driver) {
+      state.driver = driver;
+      document.getElementById('driverAuthName').innerText = driver.name;
+      document.getElementById('driverAuthPill').style.display = 'flex';
+
+      // Ẩn màn hình nhập thông tin, hiện giao diện chính
+      document.getElementById('driverOnboardViewport').style.display = 'none';
+      document.getElementById('main-container').style.display = 'flex';
+
+      // Cập nhật thông tin HUD
+      const isBike = (driver.vehicle_type || '').includes('bike') || (driver.vehicle_type || '').includes('motor');
+      document.getElementById('driverHudAvatar').innerText = isBike ? '🛵' : '🚗';
+      document.getElementById('dName').innerText = driver.name;
+      document.getElementById('dPlate').innerText = `${driver.vehicle_plate} \u2022 ${driver.vehicle_model}`;
+      document.getElementById('statIncome').innerText = `${(driver.total_income || 0).toLocaleString()} đ`;
+      document.getElementById('statTrips').innerText = driver.total_trips || 0;
+
+      // Cập nhật thông báo bộ lọc
+      const filterNotice = document.getElementById('filterNoticeText');
+      if (isBike) {
+        filterNotice.innerText = '🛵 Bộ lọc: Chỉ hiển thị cuốc xe máy (UETransportBike)';
+      } else {
+        filterNotice.innerText = '🚗 Bộ lọc: Chỉ hiển thị cuốc ô tô (UETransportCar / Plus / Share)';
+      }
+
+      // Khởi tạo bản đồ lớn
+      initMainMap(driver.current_lat, driver.current_lon, isBike);
+
+      // Tải danh sách cuốc xe khả dụng
+      loadAvailableJobs();
+    }
+
+    async function restoreDriverSession() {
+      const token = localStorage.getItem(DRV_TOKEN_KEY);
+      if (!token) return;
+      try {
+        const res = await fetch('/api/auth/me', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (!res.ok) {
+          localStorage.removeItem(DRV_TOKEN_KEY);
+          return;
+        }
+        const d = await res.json();
+        if (d.status === 'ok' && d.role === 'driver' && d.user) {
+          enterDriverWorkspace(d.user);
+        } else {
+          localStorage.removeItem(DRV_TOKEN_KEY);
+        }
+      } catch (e) {
+        console.warn('Không thể khôi phục phiên tài xế:', e);
+      }
+    }
+
+    async function loginDriver() {
+      showDrvAuthError('');
+      const phone = document.getElementById('loginDrvPhone').value.trim();
+      const password = document.getElementById('loginDrvPassword').value;
+      const start_node = document.getElementById('loginDrvStartNode').value;
+      if (!phone || !password) {
+        showDrvAuthError('Vui lòng nhập số điện thoại và mật khẩu.');
+        return;
+      }
+
+      const btn = document.getElementById('btnLoginDrv');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            phone,
+            password,
+            role: 'driver',
+            start_node: start_node ? parseInt(start_node) : null
+          })
+        });
+        const d = await res.json();
+        if (res.ok && d.access_token && d.driver) {
+          localStorage.setItem(DRV_TOKEN_KEY, d.access_token);
+          enterDriverWorkspace(d.driver);
+        } else {
+          showDrvAuthError(d.error || 'Đăng nhập thất bại.');
+        }
+      } catch (e) {
+        showDrvAuthError('Lỗi kết nối máy chủ: ' + e.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function registerDriverSession() {
+      showDrvAuthError('');
+      const name = document.getElementById('inpDriverName').value.trim();
+      const phone = document.getElementById('inpDriverPhone').value.trim();
+      const password = document.getElementById('inpDriverPassword').value;
+>>>>>>> 9b53d12 (Update database and login/signin)
       const vehicle_type = document.getElementById('inpDriverType').value;
       const vehicle_plate = document.getElementById('inpDriverPlate').value.trim();
       const vehicle_model = document.getElementById('inpDriverModel').value.trim();
       const start_node = document.getElementById('inpDriverStartNode').value;
 
+<<<<<<< HEAD
       if (!name || !phone || !vehicle_plate || !vehicle_model) {
         alert("Vui lòng điền đầy đủ thông tin tài xế!");
         return;
@@ -772,11 +1233,26 @@
 
       try {
         const res = await fetch('/api/driver/register', {
+=======
+      if (!name || !phone || !password || !vehicle_plate || !vehicle_model) {
+        showDrvAuthError('Vui lòng điền đầy đủ thông tin tài xế, phương tiện và mật khẩu.');
+        return;
+      }
+
+      const btn = document.getElementById('btnRegDrv');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/auth/register/driver', {
+>>>>>>> 9b53d12 (Update database and login/signin)
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({
             name,
             phone,
+<<<<<<< HEAD
+=======
+            password,
+>>>>>>> 9b53d12 (Update database and login/signin)
             vehicle_type,
             vehicle_plate,
             vehicle_model,
@@ -784,6 +1260,7 @@
           })
         });
         const d = await res.json();
+<<<<<<< HEAD
         if (d.driver) {
           state.driver = d.driver;
 
@@ -820,6 +1297,33 @@
       }
     }
 
+=======
+        if (res.ok && d.access_token && d.driver) {
+          localStorage.setItem(DRV_TOKEN_KEY, d.access_token);
+          enterDriverWorkspace(d.driver);
+        } else {
+          showDrvAuthError(d.error || 'Không thể đăng ký tài khoản tài xế.');
+        }
+      } catch (e) {
+        showDrvAuthError('Lỗi kết nối máy chủ: ' + e.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function logoutDriver() {
+      localStorage.removeItem(DRV_TOKEN_KEY);
+      state.driver = null;
+      state.selectedJob = null;
+      state.activeBookingId = null;
+      state.activeBooking = null;
+      document.getElementById('driverAuthPill').style.display = 'none';
+      document.getElementById('main-container').style.display = 'none';
+      document.getElementById('driverOnboardViewport').style.display = 'flex';
+      switchDriverAuthTab('login');
+    }
+
+>>>>>>> 9b53d12 (Update database and login/signin)
     function initMainMap(lat, lon, isBike) {
       if (!mainMap) {
         mainMap = L.map('map').setView([lat || 21.0285, lon || 105.8542], 15);
@@ -916,7 +1420,11 @@
           <div style="display:flex; flex-direction:column; gap:4px; font-size:12px; margin-top:4px;">
             <div style="display:flex; align-items:center; gap:6px;">
               <span>🟢</span>
+<<<<<<< HEAD
               <span style="font-weight:700; color:var(--text-light);">${job.origin_address}</span>
+=======
+              <span style="font-weight:700; color:#fff;">${job.origin_address}</span>
+>>>>>>> 9b53d12 (Update database and login/signin)
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
               <span>🔴</span>
@@ -976,7 +1484,11 @@
       }).addTo(miniMap);
 
       if (job.route_coords && job.route_coords.length > 0) {
+<<<<<<< HEAD
         miniRouteLayer = L.polyline(job.route_coords, { color: '#192A63', weight: 4 }).addTo(miniMap);
+=======
+        miniRouteLayer = L.polyline(job.route_coords, { color: '#00B14F', weight: 4 }).addTo(miniMap);
+>>>>>>> 9b53d12 (Update database and login/signin)
         miniMap.fitBounds(miniRouteLayer.getBounds(), { padding: [20, 20] });
       }
 
