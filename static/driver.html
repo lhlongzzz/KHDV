@@ -594,13 +594,6 @@
           <input type="text" id="inpDriverModel" class="form-input" value="Honda Wave Alpha" placeholder="Ví dụ: Honda Wave Alpha"/>
         </div>
 
-        <div class="form-group">
-          <label class="form-label">Điểm đỗ bắt đầu (Vị trí hiện tại):</label>
-          <select id="inpDriverStartNode" class="form-select">
-            <option value="">-- Đang tải danh sách địa danh Hoàn Kiếm... --</option>
-          </select>
-        </div>
-
         <button class="btn-accept" id="btnRegDrv" style="width:100%; margin-top:6px;" onclick="registerDriverSession()">
           <span>ĐĂNG KÝ & VÀO CỬA SỔ NHẬN CUỐC</span>
           <span>&rarr;</span>
@@ -824,9 +817,8 @@
         const data = await res.json();
         if (data.landmarks && data.landmarks.length > 0) {
           state.landmarks = data.landmarks;
-          ['inpDriverStartNode', 'loginDrvStartNode'].forEach(selId => {
-            const sel = document.getElementById(selId);
-            if (!sel) return;
+          const sel = document.getElementById('loginDrvStartNode');
+          if (sel) {
             sel.innerHTML = '';
             data.landmarks.forEach(lm => {
               const opt = document.createElement('option');
@@ -834,7 +826,7 @@
               opt.textContent = `${lm.name} (${lm.address})`;
               sel.appendChild(opt);
             });
-          });
+          }
         }
       } catch (e) {
         console.error("Lỗi tải địa danh:", e);
@@ -976,7 +968,6 @@
       const vehicle_type = document.getElementById('inpDriverType').value;
       const vehicle_plate = document.getElementById('inpDriverPlate').value.trim();
       const vehicle_model = document.getElementById('inpDriverModel').value.trim();
-      const start_node = document.getElementById('inpDriverStartNode').value;
 
       if (!name || !phone || !password || !vehicle_plate || !vehicle_model) {
         showDrvAuthError('Vui lòng điền đầy đủ thông tin tài xế, phương tiện và mật khẩu.');
@@ -995,8 +986,7 @@
             password,
             vehicle_type,
             vehicle_plate,
-            vehicle_model,
-            start_node: start_node ? parseInt(start_node) : null
+            vehicle_model
           })
         });
         const d = await res.json();
